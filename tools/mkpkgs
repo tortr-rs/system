@@ -1,7 +1,7 @@
 #!/bin/sh
 # mkpkgs ARCH OUT: Chamesle's own packages for one arch, signed with KEY, and the index of OUT.
 #   KEY=~/.chamesle-keys/chamesle-20261118.rsa MAG=~/src/mag/mag RIFLE=~/src/rifle/rifle mkpkgs x86_64 repo/x86_64
-# RIFLE is left out where rifle does not build (it is x86_64 only for now). REL is the -rN of the base's version.
+# RIFLE is the rifle binary for this ARCH (x86_64, or i386 from ./build.sh 32 for x86). REL is the -rN of the base's version.
 # REACH is reach built on c.h for ARCH (./build.sh, or ./build.sh 32 for x86); it is static, the same for musl and glibc
 # WMREL makes slate too, with that -rN; DOCKAPPS is what desktop/slate/dockapps built for this arch, for chamesle-dockapps.
 # LIBC=glibc makes the packages of the glibc Chamesle instead, for repo/glibc. KEYRINGS is a directory with artix.gpg and
