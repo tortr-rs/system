@@ -37,14 +37,8 @@ common() {
 	cp "$here/files/usr/share/chamesle/logo.txt" "$1/usr/share/chamesle/"
 	if [ -n "$KEYRINGS" ]; then
 		mkdir -p "$1/usr/share/chamesle/glibc/keys"
-		if [ "$arch" = x86 ]; then
-			# 32-bit glibc: Arch Linux 32, signed by the arch32 and the mainline arch keys
-			cp "$here/pkg/chamesle-base-glibc32/repos" "$1/usr/share/chamesle/glibc/repos"
-			cp "$here/keys/"*.pub "$KEYRINGS/archlinux32.gpg" "$KEYRINGS/archlinux.gpg" "$1/usr/share/chamesle/glibc/keys/"
-		else
-			cp "$here/pkg/chamesle-base-glibc/repos" "$1/usr/share/chamesle/glibc/repos"
-			cp "$here/keys/"*.pub "$KEYRINGS/artix.gpg" "$KEYRINGS/archlinux.gpg" "$1/usr/share/chamesle/glibc/keys/"
-		fi
+		cp "$here/pkg/chamesle-base-glibc/repos" "$1/usr/share/chamesle/glibc/repos"
+		cp "$here/keys/"*.pub "$KEYRINGS/artix.gpg" "$KEYRINGS/archlinux.gpg" "$1/usr/share/chamesle/glibc/keys/"
 	fi
 }
 
