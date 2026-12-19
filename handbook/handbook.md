@@ -103,8 +103,8 @@ The CPU can be x86_64, or a 32-bit x86 one from the Pentium 4 on (section 3.10).
 
 The ISO is the easy way, but any Linux machine can install Chamesle. It needs `mag`, the keys and the repos:
 
-    curl -LO https://chamesle.org/repo/x86_64/mag-0.3.apk
-    tar -xzf mag-0.3.apk usr/bin/mag
+    curl -LO https://chamesle.org/repo/x86_64/mag-0.7.5.apk
+    tar -xzf mag-0.7.5.apk usr/bin/mag
     mkdir -p /etc/mag
     cp -R keys /etc/mag/keys
     cp pkg/chamesle-base/repos /etc/mag/repos

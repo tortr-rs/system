@@ -3,7 +3,7 @@
 # the repos and the keys are this system's, from /etc/mag. the base is chamesle-base, a kernel and what they need.
 # -l glibc makes the glibc Chamesle instead, on Artix and Arch packages and the AUR, from /usr/share/chamesle/glibc.
 #   chamesle-bootstrap /mnt
-#   chamesle-bootstrap -a x86 -n box /mnt vim
+#   chamesle-bootstrap -a x86 -n box /mnt htop
 #   chamesle-bootstrap -l glibc -f "linux-firmware-intel linux-firmware-realtek" /mnt
 set -e
 usage() {

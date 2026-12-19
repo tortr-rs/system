@@ -17,8 +17,6 @@ wpa_supplicant
 linux-firmware-none
 linux-firmware-intel
 curl
-vim
-less
 dialog
 btrfs-progs
 iwd-openrc

@@ -70,6 +70,7 @@ if [ "$LIBC" = glibc ]; then
 	mkdir -p "$b/etc/profile.d"
 	cp "$here/files/etc/nftables.nft" "$b/etc/"
 	cp "$here/files/etc/profile.d/00-umask.sh" "$b/etc/profile.d/"
+	cp "$here/files/etc/profile.d/editor.sh" "$b/etc/profile.d/"
 	if [ "$arch" = x86 ]; then
 		# the running system verifies arch32 packages with these, baked in since the keyring packages pull pacman
 		mkdir -p "$b/usr/share/pacman/keyrings"
