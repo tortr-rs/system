@@ -46,7 +46,7 @@ own() {
 		deps=
 		for x in $d; do deps="$deps <a href=\"#$x\">$x</a>"; done
 		printf '<tr><td><b>%s</b><br>%s</td><td>%s</td><td>%s K<br>%s K installed</td><td><a href="%s/%s">%s</a><br><code class="sum">%s</code></td></tr>\n' \
-			"$p" "$v" "$(printf '%s' "$t" | esc)${deps:+<br><small>needs$deps</small>}" "$1" "$((s / 1024))" "$((i / 1024))" "$1" "$f" "$f" "$sum"
+			"$p" "$v" "$(printf '%s' "$t" | esc)${deps:+<br><small>needs$deps</small>}" "$((s / 1024))" "$((i / 1024))" "$1" "$f" "$f" "$sum"
 	done
 }
 
