@@ -34,7 +34,7 @@ common() {
 	cp "$here/pkg/chamesle-base/os-release" "$1/etc/"
 	for t in chamesle-bootstrap chamesle-disk chamesle-boot chamesle-install; do install -m755 "$here/tools/$t" "$1/usr/bin/$t"; done
 	cp "$here/handbook/handbook.md" "$1/usr/share/doc/chamesle/handbook.md"
-	cp "$here/files/usr/share/chamesle/logo.txt" "$1/usr/share/chamesle/"
+	cp "$here/files/usr/share/chamesle/logo.txt" "$here/files/usr/share/chamesle/lynx.txt" "$here/files/usr/share/chamesle/lynx.ansi" "$1/usr/share/chamesle/"
 	if [ -n "$KEYRINGS" ]; then
 		mkdir -p "$1/usr/share/chamesle/glibc/keys"
 		cp "$here/pkg/chamesle-base-glibc/repos" "$1/usr/share/chamesle/glibc/repos"

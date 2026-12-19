@@ -1,5 +1,7 @@
 #!/bin/sh
-cat > /etc/motd <<M
+# the lynx, in the 16 colours a console has, then the one line
+cat /usr/share/chamesle/lynx.ansi > /etc/motd
+cat >> /etc/motd <<M
 Chamesle. The handbook is /usr/share/doc/chamesle/handbook.md, mag help says how to get more.
 
 M
