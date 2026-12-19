@@ -24,3 +24,5 @@ dbus-openrc
 wipefs
 kbd
 kbd-legacy
+fastfetch
+reach
