@@ -116,6 +116,8 @@ if [ -n "$RIFLE" ]; then
 	deps="$deps rifle"
 fi
 
+# without the keyrings the base has no /usr/share/chamesle/glibc, and chamesle-bootstrap -l glibc stops on it
+[ -n "$KEYRINGS" ] || { echo "mkpkgs: the base needs KEYRINGS (artix.gpg and archlinux.gpg) for its glibc installs" >&2; exit 2; }
 b=$tmp/base
 cp -R "$here/files" "$b"
 rm -f "$b/etc/hosts" "$b/etc/services"
