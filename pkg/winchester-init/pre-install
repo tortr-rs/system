@@ -1,0 +1,14 @@
+#!/bin/sh
+# winchester-init makes /sbin/init mag, which boots as winchester. keep what /sbin/init was, so removing it puts that back
+s=/var/lib/mag/winchester-init.was
+mkdir -p /var/lib/mag
+if [ ! -e $s ] && [ ! -e $s.file ]; then
+	if [ -L /sbin/init ]; then readlink /sbin/init >$s
+	elif [ -f /sbin/init ]; then cp -p /sbin/init $s.file
+	fi
+fi
+if [ -z "$(ls /etc/winchester/enabled 2>/dev/null)" ]; then
+	echo "winchester-init: nothing is chambered in /etc/winchester/enabled, so the next boot gives a rescue shell."
+	echo "winchester-init: chamber what this machine runs first, e.g. winchester chamber udev agetty.tty1 dhcpcd"
+fi
+exit 0

@@ -8,6 +8,7 @@
 # archlinux.gpg (from a root where mag installed artix-keyring and archlinux-keyring): the base gets them so its
 # chamesle-bootstrap can make a glibc system
 set -e
+umask 022   # the packages' directories are made here, and mag gives new ones on a system the mode they have in the package
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ $# = 2 ] && [ -f "$KEY" ] && [ -x "$MAG" ] || { echo "usage: KEY=... MAG=... [RIFLE=...] mkpkgs ARCH OUT" >&2; exit 2; }
 arch=$1 out=$2
@@ -18,7 +19,15 @@ mkapk() { "$here/tools/mkapk" -k "$KEY" -a "$arch" -o "$out" "$@"; }
 
 mkdir -p "$tmp/mag/usr/bin"
 install -m755 "$MAG" "$tmp/mag/usr/bin/mag"
-mkapk -n mag -v "$("$MAG" --version | cut -d' ' -f2)" -d "the package manager" -s "$here/pkg/mag" -t /etc/init.d "$tmp/mag"
+# mag is also winchester, the service manager, by those names. it becomes /sbin/init only with winchester-init
+ln -s mag "$tmp/mag/usr/bin/winchester"
+ln -s mag "$tmp/mag/usr/bin/svc"
+magver=$("$MAG" --version | cut -d' ' -f2)
+mkapk -n mag -v "$magver" -d "the package manager, and winchester, the service manager" -s "$here/pkg/mag" -t /etc/init.d "$tmp/mag"
+# on purpose only: /sbin/init -> mag, so the next boot is winchester's. removing it puts the old init back
+if [ "$LIBC" = glibc ]; then mkdir -p "$tmp/winit/usr/bin"; ln -s mag "$tmp/winit/usr/bin/init"
+else mkdir -p "$tmp/winit/sbin"; ln -s ../usr/bin/mag "$tmp/winit/sbin/init"; fi
+mkapk -n winchester-init -v "$magver" -d "winchester (mag) as PID 1: /sbin/init becomes mag" -D mag -s "$here/pkg/winchester-init" "$tmp/winit"
 
 if [ -n "$REACH" ]; then
 	mkdir -p "$tmp/reach/usr/bin"

@@ -1,0 +1,7 @@
+#!/bin/sh
+# put back the /sbin/init that was there before winchester-init
+s=/var/lib/mag/winchester-init.was
+if [ -s $s ]; then ln -sfn "$(cat $s)" /sbin/init && rm -f $s
+elif [ -f $s.file ]; then rm -f /sbin/init && cp -p $s.file /sbin/init && rm -f $s.file
+fi
+exit 0
