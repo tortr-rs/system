@@ -47,7 +47,9 @@ if [ "$LIBC" = glibc ]; then
 	r=$tmp/rifle
 	mkdir -p "$r/usr/bin" "$r/usr/lib/rifle/bin" "$r/etc/profile.d"
 	install -m755 "$RIFLE" "$r/usr/bin/rifle"
-	for t in $("$RIFLE" --list); do ln -s ../../../bin/rifle "$r/usr/lib/rifle/bin/$t"; done
+	# every tool but sh (linked by hand while it is new) and doas, which is a setuid copy and not a link
+	for t in $("$RIFLE" --list); do case $t in sh|doas) continue;; esac; ln -s ../../../bin/rifle "$r/usr/lib/rifle/bin/$t"; done
+	install -m4755 "$RIFLE" "$r/usr/lib/rifle/bin/doas"   # setuid: rifle drops it at once under any other name
 	cp "$here/pkg/chamesle-base-glibc/rifle.sh" "$r/etc/profile.d/"
 	mkapk -n rifle -v "$("$RIFLE" --version | head -n 1 | cut -d' ' -f2)" -d "the coreutils, in one program" "$r"
 	# the 64-bit base rides on Artix (openrc, elogind, the service scripts); there is no Artix for i686, so the
@@ -99,7 +101,8 @@ deps="alpine-baselayout busybox busybox-binsh busybox-suid doas mksh agetty bash
 if [ -n "$RIFLE" ]; then
 	mkdir -p "$tmp/rifle/usr/bin"
 	install -m755 "$RIFLE" "$tmp/rifle/usr/bin/rifle"
-	for t in $("$RIFLE" --list); do ln -s rifle "$tmp/rifle/usr/bin/$t"; done
+	# not sh (linked by hand while it is new) and not doas: the base's doas package owns /usr/bin/doas here
+	for t in $("$RIFLE" --list); do case $t in sh|doas) continue;; esac; ln -s rifle "$tmp/rifle/usr/bin/$t"; done
 	mkapk -n rifle -v "$("$RIFLE" --version | head -n 1 | cut -d' ' -f2)" -d "the coreutils, in one program" "$tmp/rifle"
 	deps="$deps rifle"
 fi
