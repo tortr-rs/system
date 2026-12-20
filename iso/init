@@ -39,26 +39,39 @@ elif [ -n "$uuid$dev" ]; then
 	[ -b "$dev" ] || fail "root device not found"
 	mount -o ro "$dev" /mnt/root || fail "cannot mount $dev"
 else
-	mkdir -p /mnt/medium /mnt/lower /mnt/rw
+	# the live medium: LiveOS/rootfs.sfs on a disk or partition (the ISO written to the stick), or inside an .iso
+	# file on one (Ventoy, or the ISO copied onto a stick as a file)
+	mkdir -p /mnt/host /mnt/medium /mnt/lower /mnt/rw
 	n=0
-	found=
+	found= medium=
 	while [ -z "$found" ] && [ $n -lt 20 ]; do
-		for d in /dev/sr* /dev/sd* /dev/nvme*n*p* /dev/vd* /dev/mmcblk*; do
+		seen=
+		for d in /dev/sr* /dev/sd* /dev/nvme*n* /dev/vd* /dev/mmcblk*; do
 			[ -b "$d" ] || continue
-			mount -o ro "$d" /mnt/medium 2>/dev/null || continue
-			[ -f /mnt/medium/LiveOS/rootfs.sfs ] && { found=$d; break; }
-			umount /mnt/medium
+			seen="$seen ${d#/dev/}"
+			mount -o ro "$d" /mnt/host 2>/dev/null || continue
+			if [ -f /mnt/host/LiveOS/rootfs.sfs ]; then found=$d medium=/mnt/host; break; fi
+			for f in /mnt/host/*.iso /mnt/host/*/*.iso; do
+				[ -f "$f" ] || continue
+				mount -t iso9660 -o loop,ro "$f" /mnt/medium 2>/dev/null || continue
+				if [ -f /mnt/medium/LiveOS/rootfs.sfs ]; then found="${f#/mnt/host/} on $d" medium=/mnt/medium; break; fi
+				umount /mnt/medium
+			done
+			[ -n "$found" ] && break
+			umount /mnt/host
 		done
 		[ -n "$found" ] || { sleep 1; n=$((n + 1)); }
 	done
-	[ -n "$found" ] || fail "no medium with LiveOS/rootfs.sfs"
-	mount -t squashfs -o loop,ro /mnt/medium/LiveOS/rootfs.sfs /mnt/lower || fail "cannot mount the squashfs"
+	[ -n "$found" ] || fail "no medium with LiveOS/rootfs.sfs, nor an .iso with it, on:${seen:- no disks at all}"
+	echo "init: the live medium is $found"
+	mount -t squashfs -o loop,ro $medium/LiveOS/rootfs.sfs /mnt/lower || fail "cannot mount the squashfs"
 	mount -t tmpfs tmpfs /mnt/rw
 	mkdir -p /mnt/rw/up /mnt/rw/work
 	mount -t overlay overlay -o lowerdir=/mnt/lower,upperdir=/mnt/rw/up,workdir=/mnt/rw/work /mnt/root || fail "cannot mount the overlay"
 	mkdir -p /mnt/root/run/live/medium /mnt/root/run/live/rootfs
-	mount --move /mnt/medium /mnt/root/run/live/medium
+	mount --move $medium /mnt/root/run/live/medium
 	mount --move /mnt/lower /mnt/root/run/live/rootfs
+	if [ $medium = /mnt/medium ]; then mkdir -p /mnt/root/run/live/host; mount --move /mnt/host /mnt/root/run/live/host; fi
 fi
 
 exec switch_root /mnt/root /sbin/init

@@ -16,6 +16,7 @@ iwd
 wpa_supplicant
 linux-firmware-none
 linux-firmware-intel
+linux-firmware-i915
 curl
 dialog
 btrfs-progs

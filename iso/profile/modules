@@ -20,7 +20,11 @@ virtio_pci
 virtio_scsi
 ext4
 vfat
+exfat
+ntfs3
 nls_cp437
 nls_iso8859_1
+nls_ascii
+nls_utf8
 [zfs]
 zfs
